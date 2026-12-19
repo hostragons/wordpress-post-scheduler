@@ -5,23 +5,20 @@ A simple WordPress tool that allows you to reschedule all future posts to publis
 ## Features
 
 - Reschedules all future posts to publish at regular intervals (two per hour)
-- Uses London timezone (GMT) for consistent timing
+- Uses London local time (`Europe/London`), including daylight saving time
 - Simple one-click implementation from WordPress admin panel
 - No configuration needed - just install and use
 - Perfect for managing large batches of scheduled content
 
 ## Installation
 
-### Method 1: As Plugin
 1. Create a new folder called `wordpress-post-scheduler` in your `/wp-content/plugins/` directory
 2. Add the `post-scheduler.php` file to this folder
 3. Activate the plugin from your WordPress admin panel
 
-### Method 2: In functions.php
-1. Add the code to your theme's `functions.php` file
-2. Save the file and upload it to your theme directory
-
 ## Usage
+
+This updates all scheduled posts in one batch. The plugin uses London time. Check your WordPress time zone and back up your posts before rescheduling. If it is 09:15 in London when you run the scheduler, the first three posts will be scheduled for 10:00, 10:30 and 11:00 in their existing order.
 
 1. After installation, go to "Tools" > "Reschedule Posts" in your WordPress admin panel
 2. Click the "Reschedule Posts" button
@@ -38,7 +35,7 @@ A simple WordPress tool that allows you to reschedule all future posts to publis
 
 You can modify the scheduling parameters in the code:
 
-- To change the number of posts per hour, modify the `$minutes = ($index % 2) * 30;` line
+- To change the interval, update both `$minutes` and `$hours_to_add` in the scheduling loop
 - To change the timezone, modify the `$timezone = new DateTimeZone('Europe/London');` line
 - To change the starting time, modify the `$start_time->modify('+1 hour');` line
 
